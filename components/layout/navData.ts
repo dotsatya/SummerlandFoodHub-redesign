@@ -114,16 +114,24 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   {
+    label: "Home",
+    href: "/",
+  },
+  {
     label: "About",
     href: "/about",
     items: [
       {
         label: "Mission & Local Impact",
-      href: "/about",
+        href: "/about",
+      },
+      {
+        label: "Farmcraft",
+        href: "/about/farmcraft",
       },
       {
         label: "Okanagan Food & Innovation Centre",
-      href: "/about/okanagan-food-innovation-hub",
+        href: "/about/okanagan-food-innovation-hub",
       },
       {
         label: "The Farmers",
@@ -141,44 +149,42 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     label: "Services",
-    href: "/#offer",
+    href: "/services",
     items: [
       {
-        label: "Commercial Kitchens & R&D",
-        href: "/#kitchens",
+        label: "The Market",
+        href: "/services#the-market",
+      },
+      {
+        label: "Commercial Kitchens",
+        href: "/services#commercial-kitchens",
+      },
+      {
+        label: "Product Development",
+        href: "/services#product-development",
       },
       {
         label: "Cold & Dry Storage",
-    href: "/#storage",
+        href: "/services#storage",
       },
       {
-        label: "Distribution & Marketing",
-    href: "/#distribution",
+        label: "Distribution",
+        href: "/services#distribution",
       },
-    ],
-  },
-  {
-    label: "The Market",
-    href: "/#market",
-    items: [
       {
-        label: "Retail Storefront",
-        href: "/#market",
+        label: "Marketing",
+        href: "/services#marketing",
       },
       {
         label: "CSA Farm Boxes",
-       href: "https://localmotive.ca/csa-box",
-        external: true,
-      },
-      {
-        label: "Buy Wholesale",
-       href: "/contact?topic=wholesale",
+        href: "https://localmotive.ca/csa-box",
       },
     ],
   },
+
   {
     label: "Community",
-    href: "/#get-involved",
+    href: "/membership",
     items: [
       {
         label: "Become a Member",

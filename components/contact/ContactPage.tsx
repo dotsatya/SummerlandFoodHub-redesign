@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import {
-  ArrowLeft,
   ArrowRight,
   BrandFacebook,
   BrandInstagram,
@@ -16,10 +16,10 @@ import {
   Phone,
   ShoppingCart,
 } from "pulsoicon-react";
-import BlurText from "@/components/BlurText";
-import Magnet from "@/components/Magnet";
-import SpotlightCard from "@/components/SpotlightCard";
-import { Reveal } from "@/components/home/MotionPrimitives";
+import Magnet from "@/components/common ui/Magnet";
+import SpotlightCard from "@/components/common ui/SpotlightCard";
+import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
+import { EASE_ORGANIC, Reveal } from "@/components/home/MotionPrimitives";
 
 type TopicKey = "wholesale" | "volunteer" | "general";
 
@@ -59,6 +59,7 @@ const MAP_OPEN_URL = `https://www.google.com/maps/search/?api=1&query=9311+Jones
 const MAP_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=9311+Jones+Flat+Road,+Summerland,+BC,+V0H+1Z5&destination_place_id=${PLACE_ID}`;
 
 export function ContactPage() {
+  const prefersReduced = useReducedMotion();
   const [topic, setTopic] = useState<TopicKey>("general");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -89,54 +90,59 @@ export function ContactPage() {
 
   return (
     <div className="flex-1 bg-[#F8F7F2] text-[#193827]">
-      <main className="bg-cream-paper pt-32 pb-20 lg:pt-38 lg:pb-24">
-        <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-14">
-          {/* Editorial Top Header */}
-          <Reveal>
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <Link
-                href="/"
-                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#5A8E50] transition-colors hover:text-[#193827]"
+      <main className="bg-cream-paper">
+        {/* 1. Compact Editorial Hero */}
+        <section className="pt-22 sm:pt-28 pb-5 sm:pb-8 border-b border-[#E4E0D4] bg-cream-paper">
+          <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
+            <div className="max-w-5xl">
+              <motion.div
+                initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.04, ease: EASE_ORGANIC }}
+                className="mb-2.5"
               >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                Back to Home
-              </Link>
+                <PageBreadcrumb
+                  items={[
+                    { label: "Home", href: "/" },
+                    { label: "Contact" },
+                  ]}
+                />
+              </motion.div>
 
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#193827]/12 bg-white/75 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#193827]/75">
-                <MapPin className="h-3.5 w-3.5 text-[#5A8E50]" />
-                {HUB_ADDRESS}
-              </span>
+              <motion.h1
+                initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1, ease: EASE_ORGANIC }}
+                className="font-serif font-semibold text-[28px] sm:text-[42px] lg:text-[46px] leading-[1.08] tracking-[-0.02em] text-[#193827]"
+              >
+                Connect with the{" "}
+                <span className="italic font-normal text-[#4E7E44]">
+                  Summerland Food Hub.
+                </span>
+              </motion.h1>
+
+              <motion.p
+                initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.22, ease: EASE_ORGANIC }}
+                className="mt-2.5 sm:mt-3 text-[14px] sm:text-[15.5px] leading-[1.55] sm:leading-[1.65] text-[#4E5E52]"
+              >
+                Wholesale sourcing, volunteer shifts, or general questions
+                &mdash; send a note directly to our team or plan your visit
+                along Jones Flat Road.
+              </motion.p>
             </div>
+          </div>
+        </section>
 
-            <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:items-end">
-              <div className="lg:col-span-8">
-                <h1 className="font-serif text-[2.65rem] leading-[1.03] tracking-tight text-[#193827] sm:text-6xl">
-                  <BlurText
-                    text="Connect with the Summerland Food Hub."
-                    as="span"
-                    trigger="load"
-                    effect="focus"
-                    animateBy="words"
-                    delay={50}
-                    stepDuration={0.35}
-                    className="inline-flex flex-wrap"
-                  />
-                </h1>
-              </div>
-
-              <p className="text-base leading-relaxed text-[#193827]/78 lg:col-span-4 lg:text-right">
-                Wholesale sourcing, volunteer shifts, or general questions — send a
-                note directly to our team or plan your visit along Jones Flat Road.
-              </p>
-            </div>
-          </Reveal>
-
+        {/* 2. Contact Content */}
+        <section className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10 py-5 sm:py-10 lg:py-12">
           {/* Split Showcase: Dark Orchard Form + Interactive Google Map */}
           <Reveal delay={0.08}>
-            <section className="mt-10 overflow-hidden rounded-[32px] border border-[#193827]/15 bg-[#12291C] shadow-[0_28px_70px_-32px_rgba(18,41,28,0.45)]">
+            <section className="overflow-hidden rounded-[22px] sm:rounded-[32px] border border-[#193827]/15 bg-[#12291C] shadow-[0_28px_70px_-32px_rgba(18,41,28,0.45)]">
               <div className="grid lg:grid-cols-12">
                 {/* Left Column: Dark Orchard Backdrop & 2-Column Form */}
-                <div className="relative overflow-hidden p-7 sm:p-10 lg:col-span-7 lg:p-12">
+                <div className="relative overflow-hidden p-4 sm:p-10 lg:col-span-7 lg:p-12">
                   <Image
                     src="/images/home/okanagan-landscape.jpg"
                     alt="Okanagan orchard rows surrounding Summerland Food Hub"
@@ -152,12 +158,12 @@ export function ContactPage() {
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-4 rounded-[22px] border border-[#C6E59F]/15"
+                    className="pointer-events-none absolute inset-2.5 sm:inset-4 rounded-[16px] sm:rounded-[22px] border border-[#C6E59F]/15"
                   />
 
                   <div className="relative z-10">
                     {/* Topic Selector Pills */}
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
                       {TOPICS.map((item) => {
                         const active = topic === item.key;
                         return (
@@ -168,7 +174,7 @@ export function ContactPage() {
                               setTopic(item.key);
                               setSubmitted(false);
                             }}
-                            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-all ${
+                            className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold tracking-wide transition-all ${
                               active
                                 ? "bg-[#9AD158] text-[#12291C] shadow-sm"
                                 : "border border-white/20 bg-white/10 text-white/85 backdrop-blur-sm hover:border-[#C6E59F]/50 hover:bg-white/15"
@@ -180,11 +186,11 @@ export function ContactPage() {
                       })}
                     </div>
 
-                    <div className="mt-6">
-                      <h2 className="font-serif text-3xl tracking-tight text-white sm:text-4xl">
+                    <div className="mt-4 sm:mt-6">
+                      <h2 className="font-serif text-[24px] sm:text-4xl tracking-tight text-white">
                         Get In Touch
                       </h2>
-                      <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#E9EFE1]/80">
+                      <p className="mt-1 sm:mt-2 max-w-xl text-[13px] sm:text-sm leading-snug sm:leading-relaxed text-[#E9EFE1]/80">
                         {activeTopic.helper}
                       </p>
                     </div>
@@ -221,8 +227,8 @@ export function ContactPage() {
                         </button>
                       </div>
                     ) : (
-                      <form onSubmit={handleSubmit} className="mt-7 space-y-4">
-                        <div className="grid gap-4 sm:grid-cols-2">
+                      <form onSubmit={handleSubmit} className="mt-4 sm:mt-7 space-y-2.5 sm:space-y-4">
+                        <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
                           <div>
                             <label htmlFor="contact-first-name" className="sr-only">
                               First name
@@ -234,7 +240,7 @@ export function ContactPage() {
                               value={firstName}
                               onChange={(e) => setFirstName(e.target.value)}
                               placeholder="First name"
-                              className="w-full rounded-xl border border-white/15 bg-white px-4 py-3.5 text-sm text-[#193827] placeholder:text-[#193827]/50 shadow-sm outline-none transition-all focus:border-[#9AD158] focus:ring-2 focus:ring-[#9AD158]/40"
+                              className="w-full rounded-xl border border-white/15 bg-white px-3 py-2.5 sm:px-4 sm:py-3.5 text-[13px] sm:text-sm text-[#193827] placeholder:text-[#193827]/50 shadow-sm outline-none transition-all focus:border-[#9AD158] focus:ring-2 focus:ring-[#9AD158]/40"
                             />
                           </div>
 
@@ -248,12 +254,12 @@ export function ContactPage() {
                               value={lastName}
                               onChange={(e) => setLastName(e.target.value)}
                               placeholder="Last name"
-                              className="w-full rounded-xl border border-white/15 bg-white px-4 py-3.5 text-sm text-[#193827] placeholder:text-[#193827]/50 shadow-sm outline-none transition-all focus:border-[#9AD158] focus:ring-2 focus:ring-[#9AD158]/40"
+                              className="w-full rounded-xl border border-white/15 bg-white px-3 py-2.5 sm:px-4 sm:py-3.5 text-[13px] sm:text-sm text-[#193827] placeholder:text-[#193827]/50 shadow-sm outline-none transition-all focus:border-[#9AD158] focus:ring-2 focus:ring-[#9AD158]/40"
                             />
                           </div>
                         </div>
 
-                        <div className="grid gap-4 sm:grid-cols-2">
+                        <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
                           <div>
                             <label htmlFor="contact-phone" className="sr-only">
                               Phone number
@@ -263,8 +269,8 @@ export function ContactPage() {
                               type="tel"
                               value={phone}
                               onChange={(e) => setPhone(e.target.value)}
-                              placeholder="Enter your number"
-                              className="w-full rounded-xl border border-white/15 bg-white px-4 py-3.5 text-sm text-[#193827] placeholder:text-[#193827]/50 shadow-sm outline-none transition-all focus:border-[#9AD158] focus:ring-2 focus:ring-[#9AD158]/40"
+                              placeholder="Phone number"
+                              className="w-full rounded-xl border border-white/15 bg-white px-3 py-2.5 sm:px-4 sm:py-3.5 text-[13px] sm:text-sm text-[#193827] placeholder:text-[#193827]/50 shadow-sm outline-none transition-all focus:border-[#9AD158] focus:ring-2 focus:ring-[#9AD158]/40"
                             />
                           </div>
 
@@ -278,8 +284,8 @@ export function ContactPage() {
                               required
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
-                              placeholder="Enter your email"
-                              className="w-full rounded-xl border border-white/15 bg-white px-4 py-3.5 text-sm text-[#193827] placeholder:text-[#193827]/50 shadow-sm outline-none transition-all focus:border-[#9AD158] focus:ring-2 focus:ring-[#9AD158]/40"
+                              placeholder="Email address"
+                              className="w-full rounded-xl border border-white/15 bg-white px-3 py-2.5 sm:px-4 sm:py-3.5 text-[13px] sm:text-sm text-[#193827] placeholder:text-[#193827]/50 shadow-sm outline-none transition-all focus:border-[#9AD158] focus:ring-2 focus:ring-[#9AD158]/40"
                             />
                           </div>
                         </div>
@@ -290,20 +296,20 @@ export function ContactPage() {
                           </label>
                           <textarea
                             id="contact-message"
-                            rows={5}
+                            rows={3}
                             required
                             value={message}
                             onChange={(e) => setMessage(e.target.value)}
                             placeholder={activeTopic.placeholder}
-                            className="w-full rounded-xl border border-white/15 bg-white px-4 py-3.5 text-sm text-[#193827] placeholder:text-[#193827]/50 shadow-sm outline-none transition-all focus:border-[#9AD158] focus:ring-2 focus:ring-[#9AD158]/40"
+                            className="w-full sm:min-h-[132px] rounded-xl border border-white/15 bg-white px-3 py-2.5 sm:px-4 sm:py-3.5 text-[13px] sm:text-sm text-[#193827] placeholder:text-[#193827]/50 shadow-sm outline-none transition-all focus:border-[#9AD158] focus:ring-2 focus:ring-[#9AD158]/40"
                           />
                         </div>
 
-                        <div className="pt-1">
+                        <div className="pt-0.5 sm:pt-1">
                           <Magnet padding={40} magnetStrength={0.18} maxOffset={12}>
                             <button
                               type="submit"
-                              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#9AD158] px-6 py-4 text-sm font-semibold tracking-wide text-[#12291C] shadow-[0_14px_30px_-10px_rgba(154,209,88,0.55)] transition-colors hover:bg-[#A9DE69]"
+                              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#9AD158] px-5 py-3 sm:px-6 sm:py-4 text-[13px] sm:text-sm font-semibold tracking-wide text-[#12291C] shadow-[0_14px_30px_-10px_rgba(154,209,88,0.55)] transition-colors hover:bg-[#A9DE69]"
                             >
                               Send Message
                               <ArrowRight className="h-4 w-4" />
@@ -316,18 +322,18 @@ export function ContactPage() {
                 </div>
 
                 {/* Right Column: Interactive Google Map + Place Details Card */}
-                <div className="relative min-h-[420px] bg-[#E9EFE1] lg:col-span-5 lg:min-h-[600px]">
+                <div className="relative min-h-[280px] sm:min-h-[420px] bg-[#E9EFE1] lg:col-span-5 lg:min-h-[600px]">
                   <iframe
                     title="Summerland Food Hub location map — 9311 Jones Flat Road, Summerland, BC"
                     src={MAP_EMBED_URL}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    className="h-full min-h-[420px] w-full border-0 lg:min-h-[600px]"
+                    className="h-full min-h-[280px] sm:min-h-[420px] w-full border-0 lg:min-h-[600px]"
                     allowFullScreen
                   />
 
                   {/* Floating Google Place Card matching gmp-place-details-compact */}
-                  <div className="pointer-events-auto absolute top-4 left-4 right-4 max-w-[300px] rounded-2xl border border-[#193827]/12 bg-[#F8F7F2]/96 p-4 shadow-[0_16px_38px_-14px_rgba(18,41,28,0.35)] backdrop-blur-md">
+                  <div className="pointer-events-auto absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 max-w-[260px] sm:max-w-[300px] rounded-2xl border border-[#193827]/12 bg-[#F8F7F2]/96 p-3 sm:p-4 shadow-[0_16px_38px_-14px_rgba(18,41,28,0.35)] backdrop-blur-md">
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5A8E50]">
@@ -371,7 +377,7 @@ export function ContactPage() {
           </Reveal>
 
           {/* Direct Contact Details Strip */}
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="mt-5 sm:mt-8 grid gap-3.5 sm:gap-6 md:grid-cols-3">
             <Reveal delay={0.1}>
               <SpotlightCard
                 theme="light"
@@ -511,7 +517,7 @@ export function ContactPage() {
               </div>
             </div>
           </Reveal>
-        </div>
+        </section>
       </main>
     </div>
   );

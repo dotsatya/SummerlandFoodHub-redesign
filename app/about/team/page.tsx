@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { TeamPage } from "@/components/about/TeamPage";
+import { TeamView } from "@/components/about/Team/TeamView";
 
 export const metadata: Metadata = {
   title: "Our Team | Summerland Food Hub",
@@ -7,6 +7,6 @@ export const metadata: Metadata = {
     "Meet the passionate growers, educators, and community builders behind the Summerland Food Hub — working together to strengthen our regional food system.",
 };
 
-export default function TeamRoute() {
-  return <TeamPage />;
+export default function TeamPage() {
+  return <TeamView />;
 }

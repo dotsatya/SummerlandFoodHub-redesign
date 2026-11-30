@@ -13,9 +13,10 @@ import {
   Share2,
   Sprout,
 } from "pulsoicon-react";
-import BlurText from "@/components/BlurText";
-import Magnet from "@/components/Magnet";
-import SpotlightCard from "@/components/SpotlightCard";
+import BlurText from "@/components/common ui/BlurText";
+import Magnet from "@/components/common ui/Magnet";
+import SpotlightCard from "@/components/common ui/SpotlightCard";
+import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { Reveal } from "@/components/home/MotionPrimitives";
 import type { NewsArticle } from "@/lib/news";
 
@@ -58,18 +59,18 @@ export function ArticleDetailsPage({
 
   return (
     <div className="flex-1 flex flex-col bg-[#F8F7F2] text-[#193827]">
-      <main className="flex-1 bg-cream-paper pt-28 pb-16 lg:pt-36 lg:pb-20">
-        <div className="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
+      <main className="flex-1 bg-cream-paper pt-22 pb-10 sm:pt-28 sm:pb-14 lg:pb-16">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           {/* Article Navigation & Meta */}
           <Reveal>
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <Link
-                href="/news"
-                className="inline-flex items-center gap-2 text-[13px] font-medium text-[#526256] hover:text-[#193827] transition-colors"
-              >
-                <ArrowLeft size={14} />
-                <span>Back to Recent News</span>
-              </Link>
+              <PageBreadcrumb
+                items={[
+                  { label: "Home", href: "/" },
+                  { label: "News", href: "/news" },
+                  { label: article.category },
+                ]}
+              />
 
               <div className="flex flex-wrap items-center gap-3 text-[12.5px] text-[#526256]">
                 <span className="rounded-full bg-[#EAF0E2] border border-[#CFE0C0] px-3 py-1 font-medium text-[#2B5836]">
@@ -97,7 +98,7 @@ export function ArticleDetailsPage({
                 delay={70}
                 stepDuration={0.38}
                 blur={8}
-                className="font-serif font-semibold text-[#193827] text-[34px] sm:text-[46px] lg:text-[52px] leading-[1.07] tracking-[-0.02em]"
+                className="font-serif font-semibold text-[#193827] text-[28px] sm:text-[42px] lg:text-[52px] leading-[1.08] tracking-[-0.02em]"
               />
               <p className="mt-4 text-[17px] sm:text-[19px] leading-[1.6] text-[#4E5E52] max-w-3xl">
                 {article.excerpt}
@@ -127,7 +128,7 @@ export function ArticleDetailsPage({
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Editorial Story Body */}
             <Reveal delay={0.12} className="lg:col-span-8">
-              <article className="rounded-[26px] border border-[#E4E0D4] bg-white/85 p-7 sm:p-10 shadow-[0_10px_30px_rgba(25,56,39,0.04)] space-y-5">
+              <article className="rounded-[26px] border border-[#E4E0D4] bg-white/85 p-5 sm:p-8 lg:p-10 shadow-[0_10px_30px_rgba(25,56,39,0.04)] space-y-5">
                 {article.content.map((paragraph, idx) => {
                   const isSignoff =
                     paragraph.length <= 36 && idx >= article.content.length - 2;

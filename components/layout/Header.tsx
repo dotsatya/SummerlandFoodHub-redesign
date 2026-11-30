@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, ChevronDown, Menu, X } from "pulsoicon-react";
-import Magnet from "@/components/Magnet";
+import Magnet from "@/components/common ui/Magnet";
 import { FoodHubLogoMark } from "@/components/home/BrandMarks";
 import { NAV_ITEMS, type NavDropdownItem, type NavItem } from "./navData";
 import { EASE_ORGANIC } from "@/components/home/MotionPrimitives";
@@ -74,6 +74,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [expandedMobile, setExpandedMobile] = useState<string | null>(null);
   const [activeSectionLabel, setActiveSectionLabel] = useState<string | null>(
     null,
   );
@@ -187,18 +188,19 @@ export function Header() {
           onClick={() => {
             lockScrollSpy(650);
             setActiveSectionLabel(null);
+            setMobileOpen(false);
           }}
-          className="flex items-center gap-2.5 shrink-0 group focus:outline-none"
+          className="flex items-center gap-2 sm:gap-2.5 shrink-0 group focus:outline-none min-w-0"
           aria-label="Summerland Food Hub Home"
         >
-          <FoodHubLogoMark className="w-10 h-10 shrink-0 transition-transform duration-300 group-hover:scale-105" />
+          <FoodHubLogoMark className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 transition-transform duration-300 group-hover:scale-105" />
           <Image
             src="/images/food-hub-logo-green.png"
             alt="Summerland Food Hub — Eat. Drink. Make. Here."
             width={762}
             height={208}
             priority
-            className="h-9 sm:h-10 w-auto object-contain"
+            className="h-7.5 sm:h-10 w-auto object-contain"
           />
         </Link>
 
@@ -365,7 +367,7 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile & Tablet Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -373,44 +375,117 @@ export function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: EASE_ORGANIC }}
-            className="lg:hidden overflow-hidden bg-[#F8F7F2] border-b border-[#E4E0D4]"
+            className="lg:hidden overflow-y-auto overscroll-contain max-h-[calc(100dvh-68px)] bg-[#F8F7F2]/98 backdrop-blur-md border-b border-[#E4E0D4] shadow-[0_16px_36px_rgba(18,41,28,0.12)]"
           >
-            <div className="px-6 py-5 space-y-1.5">
+            <div className="mx-auto max-w-[720px] px-4 sm:px-8 py-3 space-y-1">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeLabel === item.label;
+                const hasSubItems = Boolean(item.items?.length);
+                const isExpanded =
+                  expandedMobile === item.label ||
+                  (expandedMobile === null && isActive && hasSubItems);
+
                 return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    aria-current={isActive ? "page" : undefined}
-                    onClick={() => handleNavClick(item.label, item.href)}
-                    className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[16px] transition-colors ${
-                      isActive
-                        ? "bg-[#E9EFE1] border border-[#5A8E50]/30 font-semibold text-[#193827]"
-                        : "font-medium text-[#193827] hover:bg-[#EFECE2]/60"
-                    }`}
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      {isActive && (
-                        <span
-                          className="w-1.5 h-1.5 rounded-full bg-[#5A8E50]"
-                          aria-hidden="true"
-                        />
+                  <div key={item.label} className="rounded-xl">
+                    <div
+                      className={`flex items-center justify-between rounded-xl transition-colors ${
+                        isActive
+                          ? "bg-[#E9EFE1] border border-[#5A8E50]/30 font-semibold text-[#193827]"
+                          : "font-medium text-[#193827] hover:bg-[#EFECE2]/60"
+                      }`}
+                    >
+                      <Link
+                        href={item.href}
+                        aria-current={isActive ? "page" : undefined}
+                        onClick={() => handleNavClick(item.label, item.href)}
+                        className="flex-1 flex items-center gap-2 px-3 py-2 text-[14.5px]"
+                      >
+                        <span>{item.label}</span>
+                      </Link>
+
+                      {hasSubItems ? (
+                        <button
+                          type="button"
+                          aria-label={`Toggle ${item.label} submenu`}
+                          aria-expanded={isExpanded}
+                          onClick={() =>
+                            setExpandedMobile(isExpanded ? "" : item.label)
+                          }
+                          className="p-2 text-[#5A8E50] hover:text-[#193827] transition-colors cursor-pointer"
+                        >
+                          <ChevronDown
+                            size={16}
+                            className={`transition-transform duration-200 ${
+                              isExpanded ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                      ) : (
+                        <span className="pr-3 text-[#5A8E50]">
+                          <ArrowRight size={14} />
+                        </span>
                       )}
-                      <span>{item.label}</span>
-                    </span>
-                    <ArrowRight size={15} className="text-[#5A8E50]" />
-                  </Link>
+                    </div>
+
+                    {hasSubItems && isExpanded && item.items && (
+                      <div className="mt-0.5 ml-3 pl-2.5 border-l border-[#D8D3C4] space-y-0.5 pb-0.5">
+                        {item.items.map((sub) => {
+                          const isSubActive = isSubItemActive(
+                            sub,
+                            pathname,
+                            activeSearch,
+                            activeHash,
+                          );
+
+                          return sub.external ? (
+                            <a
+                              key={sub.label}
+                              href={sub.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() => setMobileOpen(false)}
+                              className="block rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#3C4D40] hover:bg-[#EFECE2]/60 hover:text-[#193827] transition-colors"
+                            >
+                              {sub.label}
+                            </a>
+                          ) : (
+                            <Link
+                              key={sub.label}
+                              href={sub.href}
+                              aria-current={isSubActive ? "page" : undefined}
+                              onClick={() =>
+                                handleNavClick(item.label, sub.href)
+                              }
+                              className={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[13px] transition-colors ${
+                                isSubActive
+                                  ? "bg-[#E9EFE1]/80 font-semibold text-[#193827]"
+                                  : "font-medium text-[#3C4D40] hover:bg-[#EFECE2]/60 hover:text-[#193827]"
+                              }`}
+                            >
+                              {isSubActive && (
+                                <span
+                                  className="w-1.5 h-1.5 rounded-full bg-[#5A8E50] shrink-0"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              <span>{sub.label}</span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
                 );
               })}
-              <div className="pt-3">
+
+              <div className="pt-2">
                 <Link
                   href="/membership"
                   onClick={() => setMobileOpen(false)}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#193827] text-white text-[14.5px] font-medium px-5 py-3"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#193827] hover:bg-[#234D36] text-white text-[14px] font-medium px-4 py-2.5 transition-colors"
                 >
                   <span>Become a Member</span>
-                  <ArrowRight size={15} />
+                  <ArrowRight size={14} />
                 </Link>
               </div>
             </div>

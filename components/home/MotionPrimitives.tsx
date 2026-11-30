@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "motion/react";
-import CountUp from "@/components/CountUp";
+import CountUp from "@/components/common ui/CountUp";
 
 export const EASE_ORGANIC = [0.22, 1, 0.36, 1] as const;
 export const EASE_SETTLE = [0.3, 0, 0.05, 1] as const;

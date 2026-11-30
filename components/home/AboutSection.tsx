@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { ArrowRight } from "pulsoicon-react";
-import Magnet from "@/components/Magnet";
+import Magnet from "@/components/common ui/Magnet";
 import { BotanicalLeafWatermark } from "./BrandMarks";
 import { Reveal } from "./MotionPrimitives";
 
@@ -15,16 +15,16 @@ export function AboutSection({
   return (
     <section
       id="about"
-      className="relative py-20 lg:py-24 overflow-hidden bg-cream-paper"
+      className="relative py-7 sm:py-10 lg:py-16 overflow-hidden bg-cream-paper"
     >
       {/* Subtle Botanical Leaf Watermark on left margin */}
       <BotanicalLeafWatermark className="hidden md:block absolute -left-8 top-10 w-44 h-64 pointer-events-none select-none" />
 
-      <div className="relative mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-9 items-center">
+      <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-8 lg:gap-9 items-center">
           {/* Left Photo with Mindora-inspired inner hairline border */}
-          <Reveal className="lg:col-span-4" delay={0.05}>
-            <div className="relative aspect-[4/3] w-full rounded-[24px] overflow-hidden shadow-[0_18px_42px_rgba(25,56,39,0.1)] border border-[#E4E0D4] group">
+          <Reveal className="hidden lg:block lg:col-span-4" delay={0.05}>
+            <div className="relative aspect-[16/9] sm:aspect-[4/3] w-full rounded-[20px] sm:rounded-[24px] overflow-hidden shadow-[0_14px_34px_rgba(25,56,39,0.1)] border border-[#E4E0D4] group">
               <Image
                 src="/images/home/about-carrots.jpg"
                 alt="Fresh harvested Okanagan carrots tied with twine beside a Local Food chalkboard"
@@ -41,25 +41,25 @@ export function AboutSection({
 
           {/* Center Editorial Copy */}
           <Reveal className="lg:col-span-5 lg:px-3" delay={0.12}>
-            <h2 className="font-serif text-[32px] sm:text-[38px] leading-[1.12] font-semibold text-[#193827] tracking-[-0.015em]">
+            <h2 className="font-serif text-[26px] sm:text-[34px] lg:text-[36px] leading-[1.12] font-semibold text-[#193827] tracking-[-0.015em]">
               A thriving local food ecosystem{" "}
               <span className="italic text-[#5A8E50] font-medium">
                 in Summerland.
               </span>
             </h2>
 
-            <p className="mt-4 text-[15.5px] leading-[1.68] text-[#4E5E52]">
+            <p className="mt-2.5 sm:mt-3.5 text-[14px] sm:text-[15.5px] leading-[1.5] sm:leading-[1.62] text-[#4E5E52]">
               The Summerland Food Hub brings together agriculture, innovation
               and community to support local food systems and create a
               healthier, more resilient community.
             </p>
 
-            <div className="mt-6">
+            <div className="mt-4 sm:mt-6">
               <Magnet padding={44} magnetStrength={4} maxOffset={7}>
                 <button
                   type="button"
                   onClick={onLearnMore}
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#193827] hover:bg-[#234D36] text-white text-[14px] font-medium px-5.5 py-2.5 shadow-[0_8px_20px_rgba(25,56,39,0.18)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#193827] hover:bg-[#234D36] text-white text-[13.5px] sm:text-[14px] font-medium px-5 py-2.5 shadow-[0_8px_20px_rgba(25,56,39,0.18)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group"
                 >
                   <span>Learn More</span>
                   <ArrowRight
@@ -74,7 +74,7 @@ export function AboutSection({
 
           {/* Right Testimonial Pull Quote */}
           <Reveal
-            className="lg:col-span-3 lg:border-l lg:border-[#E2DED1] lg:pl-8"
+            className="lg:col-span-3 border-t border-[#E2DED1] pt-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8"
             delay={0.2}
           >
             <div className="relative">
@@ -85,7 +85,7 @@ export function AboutSection({
                 &ldquo;
               </span>
 
-              <blockquote className="font-serif italic text-[20px] sm:text-[21px] leading-[1.45] text-[#224130]">
+              <blockquote className="font-serif italic text-[17px] sm:text-[21px] leading-[1.38] sm:leading-[1.45] text-[#224130]">
                 &ldquo;A place where local food, people and ideas grow
                 together.&rdquo;
               </blockquote>

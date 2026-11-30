@@ -10,7 +10,7 @@ import {
   Truck,
   Utensils,
 } from "pulsoicon-react";
-import Magnet from "@/components/Magnet";
+import Magnet from "@/components/common ui/Magnet";
 import { OFFER_SERVICES, type OfferService } from "./hubData";
 import { EASE_ORGANIC, Reveal } from "./MotionPrimitives";
 
@@ -31,24 +31,24 @@ export function OfferSection({
   return (
     <section
       id="offer"
-      className="relative py-14 lg:py-20 bg-cream-paper border-t border-[#E4E0D4]/60"
+      className="relative py-7 sm:py-10 lg:py-16 bg-cream-paper border-t border-[#E4E0D4]/60"
     >
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-8 items-center">
           {/* Left Intro Block */}
           <Reveal className="lg:col-span-3" delay={0.05}>
-            <h2 className="font-serif text-[32px] sm:text-[36px] leading-[1.14] font-semibold text-[#193827] tracking-[-0.015em]">
+            <h2 className="font-serif text-[26px] sm:text-[34px] lg:text-[36px] leading-[1.12] font-semibold text-[#193827] tracking-[-0.015em]">
               What We Offer
             </h2>
-            <p className="mt-3 text-[15px] leading-[1.6] text-[#4E5E52] max-w-[260px]">
+            <p className="mt-2.5 sm:mt-3.5 text-[14px] sm:text-[15.5px] leading-[1.5] sm:leading-[1.62] text-[#4E5E52] max-w-md lg:max-w-[260px]">
               From farm to table &mdash; everything you need under one roof.
             </p>
-            <div className="mt-6">
+            <div className="mt-4 sm:mt-6">
               <Magnet padding={44} magnetStrength={4} maxOffset={7}>
                 <button
                   type="button"
                   onClick={() => onSelectService(OFFER_SERVICES[0])}
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#193827] hover:bg-[#234D36] text-white text-[14px] font-medium px-5.5 py-2.5 shadow-[0_8px_20px_rgba(25,56,39,0.18)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#193827] hover:bg-[#234D36] text-white text-[13.5px] sm:text-[14px] font-medium px-5 py-2.5 shadow-[0_8px_20px_rgba(25,56,39,0.18)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group"
                 >
                   <span>Explore Services</span>
                   <ArrowRight
@@ -62,7 +62,7 @@ export function OfferSection({
           </Reveal>
 
           {/* Right 4 Photographic Cards with Mindora-inspired frosted glass window frames */}
-          <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
+          <div className="lg:col-span-9 grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4 lg:gap-5">
             {OFFER_SERVICES.map((service, index) => {
               const Icon = OFFER_ICONS[service.id];
               const indexLabel = String(index + 1).padStart(2, "0");
@@ -108,14 +108,14 @@ export function OfferSection({
                   </span>
 
                   {/* Centered Icon + Label at bottom */}
-                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex flex-col items-center text-center">
-                    <div className="mb-2 text-white/95 drop-shadow-sm">
-                      <Icon size={28} strokeWidth={1.6} />
+                  <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 md:p-3.5 lg:p-5 flex flex-col items-center text-center">
+                    <div className="mb-1.5 sm:mb-2 text-white/95 drop-shadow-sm">
+                      <Icon size={24} strokeWidth={1.6} className="lg:w-7 lg:h-7" />
                     </div>
-                    <span className="font-serif text-[17px] sm:text-[18px] font-semibold text-white tracking-tight">
+                    <span className="font-serif text-[15.5px] sm:text-[17px] md:text-[15.5px] lg:text-[18px] font-semibold text-white tracking-tight leading-tight">
                       {service.title}
                     </span>
-                    <span className="mt-1 text-[11.5px] font-medium text-[#CFE4C5] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 inline-flex items-center gap-1">
+                    <span className="mt-1 text-[11.5px] font-medium text-[#CFE4C5] opacity-100 translate-y-0 lg:opacity-0 lg:translate-y-1 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 transition-all duration-200 inline-flex items-center gap-1">
                       View details <ArrowRight size={11} />
                     </span>
                   </div>

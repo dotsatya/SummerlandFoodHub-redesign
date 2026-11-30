@@ -11,7 +11,7 @@ import {
   ShoppingCart,
   Users,
 } from "pulsoicon-react";
-import SpotlightCard from "@/components/SpotlightCard";
+import SpotlightCard from "@/components/common ui/SpotlightCard";
 import { Footer } from "@/components/layout/Footer";
 import { INVOLVE_PATHWAYS } from "./hubData";
 import { EASE_ORGANIC, Reveal } from "./MotionPrimitives";
@@ -27,43 +27,43 @@ export function GetInvolvedSection() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <section id="get-involved" className="py-14 lg:py-16 bg-cream-paper">
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-7 items-center">
+    <section id="get-involved" className="py-7 sm:py-10 lg:py-16 bg-cream-paper">
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-8 items-center">
           {/* Left Intro */}
           <Reveal className="lg:col-span-3" delay={0.05}>
-            <h2 className="font-serif text-[32px] sm:text-[36px] leading-[1.15] font-semibold text-[#193827] tracking-[-0.015em]">
+            <h2 className="font-serif text-[26px] sm:text-[34px] lg:text-[36px] leading-[1.12] font-semibold text-[#193827] tracking-[-0.015em]">
               Get Involved
             </h2>
-            <p className="mt-2.5 text-[15px] text-[#4E5E52]">
+            <p className="mt-2 sm:mt-3 text-[14px] sm:text-[15.5px] leading-[1.5] sm:leading-[1.62] text-[#4E5E52]">
               Be part of the movement.
             </p>
           </Reveal>
 
           {/* Right 4 Pathway Cards wrapped with React Bits SpotlightCard */}
-          <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div className="lg:col-span-9 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
             {INVOLVE_PATHWAYS.map((item, idx) => {
               const Icon = INVOLVE_ICONS[item.id];
               const cardInner = (
                 <>
-                  <div className="mb-3.5 text-[#5A8E50]">
-                    <Icon size={24} strokeWidth={1.75} />
+                  <div className="mb-1.5 sm:mb-3.5 text-[#5A8E50]">
+                    <Icon size={20} strokeWidth={1.75} className="sm:w-6 sm:h-6" />
                   </div>
 
-                  <div className="flex items-end justify-between gap-2 w-full">
-                    <div>
-                      <h3 className="text-[15.5px] font-semibold text-[#193827] leading-snug">
+                  <div className="flex items-end justify-between gap-1.5 sm:gap-2 w-full">
+                    <div className="min-w-0">
+                      <h3 className="text-[13px] sm:text-[15.5px] font-semibold text-[#193827] leading-tight sm:leading-snug">
                         {item.title}
                       </h3>
-                      <p className="text-[13px] text-[#5E6D61] mt-0.5">
+                      <p className="text-[11px] sm:text-[13px] text-[#5E6D61] mt-0.5 leading-tight">
                         {item.subtitle}
                       </p>
                     </div>
                     <span className="text-[#5A8E50] group-hover:translate-x-1 transition-transform shrink-0 pb-0.5">
                       {item.external ? (
-                        <ExternalLink size={15} strokeWidth={2} />
+                        <ExternalLink size={13} strokeWidth={2} className="sm:w-[15px] sm:h-[15px]" />
                       ) : (
-                        <ArrowRight size={16} strokeWidth={2} />
+                        <ArrowRight size={14} strokeWidth={2} className="sm:w-4 sm:h-4" />
                       )}
                     </span>
                   </div>
@@ -98,7 +98,7 @@ export function GetInvolvedSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         data-icon-trigger
-                        className="group w-full h-full flex flex-col justify-between text-left px-5 py-5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5A8E50] rounded-2xl"
+                        className="group w-full h-full flex flex-col justify-start sm:justify-between text-left px-3 py-2.5 sm:px-5 sm:py-5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5A8E50] rounded-2xl"
                       >
                         {cardInner}
                       </a>
@@ -106,7 +106,7 @@ export function GetInvolvedSection() {
                       <Link
                         href={item.href}
                         data-icon-trigger
-                        className="group w-full h-full flex flex-col justify-between text-left px-5 py-5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5A8E50] rounded-2xl"
+                        className="group w-full h-full flex flex-col justify-start sm:justify-between text-left px-3 py-2.5 sm:px-5 sm:py-5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5A8E50] rounded-2xl"
                       >
                         {cardInner}
                       </Link>

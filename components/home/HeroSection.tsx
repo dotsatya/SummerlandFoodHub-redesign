@@ -11,10 +11,10 @@ import {
   Play,
   Sprout,
 } from "pulsoicon-react";
-import BlurText from "@/components/BlurText";
-import CircularText from "@/components/CircularText";
-import Magnet from "@/components/Magnet";
-import SpotlightCard from "@/components/SpotlightCard";
+import BlurText from "@/components/common ui/BlurText";
+import CircularText from "@/components/common ui/CircularText";
+import Magnet from "@/components/common ui/Magnet";
+import SpotlightCard from "@/components/common ui/SpotlightCard";
 import { PILLARS } from "./hubData";
 import { EASE_ORGANIC } from "./MotionPrimitives";
 
@@ -103,20 +103,20 @@ export function HeroSection({
         </div>
 
         {/* Left Content Container */}
-        <div className="relative z-10 mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10 pt-8 pb-10 lg:pt-32 lg:pb-28">
+        <div className="relative z-10 mx-auto w-full max-w-[1320px] px-4 sm:px-8 lg:px-10 pt-4 sm:pt-6 pb-3 sm:pb-5 lg:pt-32 lg:pb-28">
           <div className="max-w-[550px]">
             {/* Field-note coordinates & Eyebrow (Halden Stories editorial cue) */}
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.05, ease: EASE_ORGANIC }}
-              className="flex flex-wrap items-center gap-3 mb-4"
+              className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-2.5 sm:mb-4"
             >
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.16em] uppercase text-[#4B5B4E]">
-                <MapPin size={12} className="text-[#5A8E50]" />
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.14em] sm:tracking-[0.16em] uppercase text-[#4B5B4E]">
+                <MapPin size={11} className="text-[#5A8E50] sm:w-3 sm:h-3" />
                 49°36&prime;N · 119°40&prime;W &mdash; Okanagan Valley
               </span>
-              <span className="h-[1.5px] w-12 bg-[#75A761]/65 rounded-full" />
+              <span className="h-[1.5px] w-8 sm:w-12 bg-[#75A761]/65 rounded-full" />
             </motion.div>
 
             {/* Headline with BlurText soft-focus reveal (Mindora cue) */}
@@ -129,7 +129,7 @@ export function HeroSection({
               delay={95}
               stepDuration={0.46}
               blur={8}
-              className="font-serif font-semibold text-[#193827] text-[48px] sm:text-[60px] xl:text-[68px] leading-[1.01] tracking-[-0.02em]"
+              className="font-serif font-semibold text-[#193827] text-[32px] sm:text-[56px] xl:text-[68px] leading-[1.02] tracking-[-0.02em]"
             />
 
             {/* Sub-headline with organic sage brush underline */}
@@ -137,7 +137,7 @@ export function HeroSection({
               initial={prefersReduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.22, ease: EASE_ORGANIC }}
-              className="mt-4 font-serif text-[25px] sm:text-[29px] leading-snug text-[#193827] font-medium"
+              className="mt-2 sm:mt-4 font-serif text-[19px] sm:text-[29px] leading-tight sm:leading-snug text-[#193827] font-medium"
             >
               Eat. Drink. Make.{" "}
               <span className="relative inline-block italic text-[#5A8E50] font-semibold pr-1">
@@ -166,7 +166,7 @@ export function HeroSection({
               initial={prefersReduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.3, ease: EASE_ORGANIC }}
-              className="mt-5 text-[16px] sm:text-[17px] leading-[1.6] text-[#4E5E52] max-w-[430px]"
+              className="mt-3 sm:mt-5 text-[14px] sm:text-[17px] leading-[1.45] sm:leading-[1.6] text-[#4E5E52] max-w-[430px]"
             >
               A vibrant destination for local food, agriculture and community in
               Summerland &mdash; connecting growers, makers, and neighbours.
@@ -177,18 +177,18 @@ export function HeroSection({
               initial={prefersReduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.38, ease: EASE_ORGANIC }}
-              className="mt-7 flex flex-wrap items-center gap-4 sm:gap-5"
+              className="mt-5 sm:mt-7 flex flex-nowrap items-center gap-2.5 sm:gap-5"
             >
               <Magnet padding={48} magnetStrength={3.5} maxOffset={8}>
                 <a
                   href="#offer"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#193827] hover:bg-[#234D36] text-white text-[14.5px] font-medium px-6 py-3.5 shadow-[0_10px_24px_rgba(25,56,39,0.22)] transition-all duration-200 hover:-translate-y-0.5 group"
+                  className="inline-flex items-center gap-1.5 sm:gap-2.5 rounded-full bg-[#193827] hover:bg-[#234D36] text-white text-[13px] sm:text-[14.5px] font-medium px-4 py-2.5 sm:px-6 sm:py-3.5 shadow-[0_10px_24px_rgba(25,56,39,0.22)] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap group"
                 >
                   <span>Explore the Hub</span>
                   <ArrowRight
-                    size={16}
+                    size={15}
                     strokeWidth={2}
-                    className="transition-transform duration-200 group-hover:translate-x-0.5"
+                    className="sm:w-4 sm:h-4 transition-transform duration-200 group-hover:translate-x-0.5"
                   />
                 </a>
               </Magnet>
@@ -196,10 +196,10 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onWatchStory}
-                className="inline-flex items-center gap-2.5 px-2 py-2 rounded-full text-[14.5px] font-medium text-[#193827] hover:text-[#3A6B40] transition-colors cursor-pointer group"
+                className="inline-flex items-center gap-1.5 sm:gap-2.5 px-1 sm:px-2 py-1.5 sm:py-2 rounded-full text-[13px] sm:text-[14.5px] font-medium text-[#193827] hover:text-[#3A6B40] transition-colors cursor-pointer whitespace-nowrap group"
               >
-                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#C6C1B0] bg-white/80 group-hover:border-[#5A8E50] group-hover:bg-white transition-colors shadow-xs">
-                  <Play size={14} className="text-[#193827] translate-x-[1px]" />
+                <span className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#C6C1B0] bg-white/80 group-hover:border-[#5A8E50] group-hover:bg-white transition-colors shadow-xs shrink-0">
+                  <Play size={13} className="text-[#193827] translate-x-[1px] sm:w-[14px] sm:h-[14px]" />
                 </span>
                 <span>Watch Our Story</span>
               </button>
@@ -207,7 +207,7 @@ export function HeroSection({
           </div>
 
           {/* Mobile / Tablet Hero Image */}
-          <div className="mt-8 lg:hidden relative aspect-[16/10] w-full rounded-3xl overflow-hidden shadow-[0_18px_40px_rgba(25,56,39,0.14)] border border-[#E4E0D4]">
+          <div className="mt-5 lg:hidden relative aspect-[16/9] w-full rounded-2xl overflow-hidden shadow-[0_14px_30px_rgba(25,56,39,0.12)] border border-[#E4E0D4]">
             <Image
               src="/images/home/hero-market.jpg"
               alt="Inside the Summerland Food Hub indoor local market"
@@ -218,14 +218,14 @@ export function HeroSection({
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-3 rounded-2xl border border-white/40"
+              className="pointer-events-none absolute inset-2.5 rounded-xl border border-white/40"
             />
           </div>
         </div>
       </div>
 
       {/* Overlapping 3-Pillar Floating Bar with SpotlightCard luminescence */}
-      <div className="relative z-20 mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10 -mt-2 lg:-mt-12">
+      <div className="relative z-20 mx-auto max-w-[1160px] px-4 sm:px-8 lg:px-10 mt-1 lg:-mt-12">
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -237,25 +237,25 @@ export function HeroSection({
             intensity={0.28}
             borderGlow={0.45}
             spotlightSize={320}
-            className="!rounded-2xl !p-0 !bg-[#FAF8F2]/96 backdrop-blur-sm !border !border-[#E4E0D4] !shadow-[0_18px_45px_rgba(25,56,39,0.08)]"
+            className="!rounded-2xl !p-0 !bg-[#FAF8F2]/96 backdrop-blur-sm !border !border-[#E4E0D4] !shadow-[0_14px_34px_rgba(25,56,39,0.08)]"
           >
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E4E0D4]">
+            <div className="grid grid-cols-3 divide-x divide-[#E4E0D4]">
               {PILLARS.map((pillar) => {
                 const Icon = PILLAR_ICONS[pillar.id];
                 return (
                   <div
                     key={pillar.id}
                     data-icon-trigger
-                    className="flex items-center justify-start md:justify-center gap-4 px-7 py-5 sm:py-6 hover:bg-[#F3F0E6]/65 transition-colors cursor-default group"
+                    className="flex flex-col md:flex-row items-center md:justify-center text-center md:text-left gap-1.5 sm:gap-2.5 md:gap-3.5 px-2 sm:px-4 md:px-6 py-2.5 sm:py-3.5 md:py-5 hover:bg-[#F3F0E6]/65 transition-colors cursor-default group"
                   >
-                    <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-[#EAF0E2] text-[#2B5836] shrink-0 group-hover:bg-[#DCE7CE] transition-colors">
-                      <Icon size={24} strokeWidth={1.65} />
+                    <div className="flex items-center justify-center w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-[#EAF0E2] text-[#2B5836] shrink-0 group-hover:bg-[#DCE7CE] transition-colors">
+                      <Icon size={18} strokeWidth={1.75} className="sm:w-[22px] sm:h-[22px]" />
                     </div>
-                    <div>
-                      <h2 className="font-serif text-[19px] font-semibold text-[#193827] leading-tight">
+                    <div className="min-w-0">
+                      <h2 className="font-serif text-[14px] sm:text-[18px] font-semibold text-[#193827] leading-tight">
                         {pillar.title}
                       </h2>
-                      <p className="text-[13.5px] text-[#526256] mt-0.5">
+                      <p className="hidden md:block text-[11px] sm:text-[13px] leading-tight text-[#526256] mt-0.5">
                         {pillar.subtitle}
                       </p>
                     </div>
