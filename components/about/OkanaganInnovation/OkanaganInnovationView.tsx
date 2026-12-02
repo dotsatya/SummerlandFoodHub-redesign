@@ -4,7 +4,6 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowLeft,
   ArrowRight,
   Droplet,
   Leaf,
@@ -104,10 +103,6 @@ export function OkanaganInnovationView() {
       <main className="flex-1">
         {/* 1. Split Editorial Hero */}
         <SplitEditorialHero
-          imageSrc="https://summerlandfoodhub.ca/wp-content/uploads/2026/02/services_product.webp"
-          imageAlt="Culinary chefs and food entrepreneurs collaborating in a bright commercial test kitchen"
-          circularText="OKANAGAN FOOD & INNOVATION CENTRE · "
-          circularIcon={<Utensils size={15} strokeWidth={1.8} />}
           eyebrow={
             <PageBreadcrumb
               items={[

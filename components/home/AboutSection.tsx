@@ -7,16 +7,9 @@ import Magnet from "@/components/common ui/Magnet";
 import { BotanicalLeafWatermark } from "./BrandMarks";
 import { Reveal } from "./MotionPrimitives";
 
-export function AboutSection({
-  onLearnMore,
-}: {
-  onLearnMore: () => void;
-}) {
+export function AboutSection({ onLearnMore }: { onLearnMore: () => void }) {
   return (
-    <section
-      id="about"
-      className="relative py-7 sm:py-10 lg:py-16 overflow-hidden bg-cream-paper"
-    >
+    <section className="relative py-7 sm:py-10 lg:py-16 overflow-hidden bg-cream-paper">
       {/* Subtle Botanical Leaf Watermark on left margin */}
       <BotanicalLeafWatermark className="hidden md:block absolute -left-8 top-10 w-44 h-64 pointer-events-none select-none" />
 

@@ -8,7 +8,6 @@ import {
   Check,
   Leaf,
   Lightbulb,
-  MapPin,
   Sprout,
   Truck,
   Users,
@@ -127,10 +126,6 @@ export function AboutOverview() {
       <main className="flex-1">
         {/* 1. Split Hero Story */}
         <SplitEditorialHero
-          imageSrc="https://summerlandfoodhub.ca/wp-content/uploads/2026/02/about_farmcraft.webp"
-          imageAlt="FarmCraft and Summerland Food Hub campus and agricultural grounds"
-          circularText="EAT · DRINK · MAKE · HERE · OKANAGAN · "
-          circularIcon={<Sprout size={15} strokeWidth={1.8} />}
           eyebrow={
             <PageBreadcrumb
               items={[{ label: "Home", href: "/" }, { label: "About" }]}

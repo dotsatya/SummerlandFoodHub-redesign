@@ -26,14 +26,6 @@ function formatArticleDate(isoDate: string): string {
   }).format(parsed);
 }
 
-function estimateReadMinutes(article: NewsArticle): number {
-  const words = [article.title, article.excerpt, ...article.content]
-    .join(" ")
-    .trim()
-    .split(/\s+/).length;
-  return Math.max(1, Math.ceil(words / 180));
-}
-
 export function NewsPage({ articles }: { articles: NewsArticle[] }) {
   const prefersReduced = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState<string>("All");

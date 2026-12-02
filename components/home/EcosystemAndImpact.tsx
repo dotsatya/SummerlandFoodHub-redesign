@@ -23,7 +23,7 @@ export function EcosystemAndImpact({
   return (
     <>
       {/* Our Ecosystem Sage Container */}
-      <section id="ecosystem" className="py-4 sm:py-6 lg:py-12 bg-cream-paper">
+      <section className="py-4 sm:py-6 lg:py-12 bg-cream-paper">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           <Reveal>
             <div className="relative overflow-hidden rounded-[20px] sm:rounded-[24px] lg:rounded-[28px] bg-[#EBF0E1] border border-[#DCE4CE] px-4 py-4 sm:px-6 sm:py-5 lg:px-10 lg:py-10 shadow-[0_10px_30px_rgba(25,56,39,0.04)]">
@@ -134,7 +134,6 @@ export function EcosystemAndImpact({
 
       {/* Why It's Important Dark Evergreen Impact Banner */}
       <section
-        id="impact"
         className="relative py-2 sm:py-4 lg:py-8 bg-cream-paper overflow-hidden"
       >
         <div className="relative bg-[#173424] text-white overflow-hidden">

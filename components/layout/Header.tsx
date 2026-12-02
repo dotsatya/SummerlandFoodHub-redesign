@@ -20,7 +20,7 @@ const SECTION_TO_NAV_LABEL: Array<{ id: string; label: string }> = [
 ];
 
 function matchRouteToNav(pathname: string, item: NavItem): boolean {
-  if (pathname === "/") return false;
+  if (pathname === "/") return item.label === "Home";
   if (pathname.startsWith("/membership") || pathname.startsWith("/contact")) {
     return item.label === "Community";
   }
@@ -119,13 +119,6 @@ export function Header() {
         if (rect.top <= triggerLine && rect.bottom > 100) {
           currentLabel = label;
         }
-      }
-
-      if (
-        window.innerHeight + y >=
-        document.documentElement.scrollHeight - 40
-      ) {
-        currentLabel = "Community";
       }
 
       setActiveSectionLabel(currentLabel);

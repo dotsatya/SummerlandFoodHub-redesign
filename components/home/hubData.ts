@@ -1,4 +1,4 @@
-export interface PillarItem {
+interface PillarItem {
   id: "grow" | "nurture" | "innovate";
   title: string;
   subtitle: string;
@@ -86,11 +86,10 @@ export const OFFER_SERVICES: OfferService[] = [
   },
 ];
 
-export interface InvolvePathway {
+interface InvolvePathway {
   id: "member" | "wholesale" | "volunteer" | "farm-direct";
   title: string;
   subtitle: string;
-  detail: string;
   href: string;
   external?: boolean;
 }
@@ -100,32 +99,24 @@ export const INVOLVE_PATHWAYS: InvolvePathway[] = [
     id: "member",
     title: "Become a Member",
     subtitle: "Join our community",
-    detail:
-      "Access shared commercial kitchens, cold storage, processing equipment, and business mentorship as a Food Hub maker or grower.",
     href: "/membership",
   },
   {
     id: "wholesale",
     title: "Buy Wholesale",
     subtitle: "Source local",
-    detail:
-      "Order aggregated Okanagan produce, artisanal pantry items, and seasonal harvests for your restaurant, grocery store, or institution.",
     href: "/contact?topic=wholesale",
   },
   {
     id: "volunteer",
     title: "Volunteer",
     subtitle: "Make an impact",
-    detail:
-      "Lend a hand at harvest celebrations, community kitchen workshops, and food-security gleaning days across Summerland.",
     href: "/contact?topic=volunteer",
   },
   {
     id: "farm-direct",
     title: "Buy Farm Direct",
     subtitle: "Fresh & local",
-    detail:
-      "Shop fresh-picked orchard fruit, vegetables, preserves, and small-batch goods directly from Okanagan producers.",
     href: "https://localmotive.ca/csa-box",
     external: true,
   },

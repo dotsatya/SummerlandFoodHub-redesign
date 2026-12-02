@@ -30,7 +30,6 @@ export function OfferSection({
 
   return (
     <section
-      id="offer"
       className="relative py-7 sm:py-10 lg:py-16 bg-cream-paper border-t border-[#E4E0D4]/60"
     >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">

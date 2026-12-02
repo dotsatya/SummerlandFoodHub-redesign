@@ -12,7 +12,6 @@ import {
   Users,
 } from "pulsoicon-react";
 import SpotlightCard from "@/components/common ui/SpotlightCard";
-import { Footer } from "@/components/layout/Footer";
 import { INVOLVE_PATHWAYS } from "./hubData";
 import { EASE_ORGANIC, Reveal } from "./MotionPrimitives";
 
@@ -27,7 +26,7 @@ export function GetInvolvedSection() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <section id="get-involved" className="py-7 sm:py-10 lg:py-16 bg-cream-paper">
+    <section className="py-7 sm:py-10 lg:py-16 bg-cream-paper">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-8 items-center">
           {/* Left Intro */}
@@ -119,14 +118,5 @@ export function GetInvolvedSection() {
         </div>
       </div>
     </section>
-  );
-}
-
-export function GetInvolvedAndFooter() {
-  return (
-    <>
-      <GetInvolvedSection />
-      <Footer />
-    </>
   );
 }

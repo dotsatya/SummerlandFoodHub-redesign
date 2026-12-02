@@ -12,7 +12,6 @@ import {
   MapPin,
   Sprout,
   SproutIcon,
-  Users,
 } from "pulsoicon-react";
 import Magnet from "@/components/common ui/Magnet";
 import SpotlightCard from "@/components/common ui/SpotlightCard";
@@ -98,10 +97,6 @@ export function FarmersView() {
       <main className="flex-1">
         {/* 1. Split Editorial Hero */}
         <SplitEditorialHero
-          imageSrc="https://summerlandfoodhub.ca/wp-content/uploads/2026/02/A-farmer-owned-co-op-formed-to-connect-producers-with-buyers-effectively.webp"
-          imageAlt="LocalMotive Farmers Network Cooperative members posing together at the farm"
-          circularText="LOCALMOTIVE · FARMERS · COOPERATIVE · "
-          circularIcon={<Leaf size={15} strokeWidth={1.8} />}
           eyebrow={
             <PageBreadcrumb
               items={[

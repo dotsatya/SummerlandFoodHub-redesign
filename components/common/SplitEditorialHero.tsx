@@ -16,11 +16,6 @@ export function SplitEditorialHero({
   pillars,
   pillarVariant = "compact-3",
 }: {
-  imageSrc?: string;
-  imageAlt?: string;
-  imageClassName?: string;
-  circularText?: string;
-  circularIcon?: React.ReactNode;
   eyebrow: React.ReactNode;
   title: string;
   titleAccent?: string;
@@ -30,7 +25,6 @@ export function SplitEditorialHero({
   secondaryAction?: React.ReactNode;
   pillars?: readonly PillarItem[];
   pillarVariant?: "compact-3" | "grid-2-3";
-  minHeightClassName?: string;
 }) {
   const prefersReduced = useReducedMotion();
 

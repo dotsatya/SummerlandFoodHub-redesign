@@ -7,7 +7,6 @@ import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   Calendar,
-  MapPin,
   Search,
   X,
 } from "pulsoicon-react";

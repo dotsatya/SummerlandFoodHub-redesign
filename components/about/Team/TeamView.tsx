@@ -2,11 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
-import {
-  Heart,
-  Sprout,
-} from "pulsoicon-react";
+import { Heart, Sprout } from "pulsoicon-react";
 import SpotlightCard from "@/components/common ui/SpotlightCard";
 import { CtaBanner } from "@/components/common/CtaBanner";
 import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";

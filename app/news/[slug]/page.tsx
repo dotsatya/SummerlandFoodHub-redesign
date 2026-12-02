@@ -1,25 +1,13 @@
-import fs from "node:fs";
-import path from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleDetailsPage } from "@/components/news/ArticleDetailsPage";
-import { newsArticles, type NewsArticle } from "@/lib/news";
-
-function resolveArticleImage(article: NewsArticle): NewsArticle {
-  if (!article.image.startsWith("/")) return article;
-  const diskPath = path.join(
-    process.cwd(),
-    "public",
-    article.image.replace(/^\//, "")
-  );
-  if (fs.existsSync(diskPath)) return article;
-  return { ...article, image: "/images/home/offer-retail.jpg" };
-}
+import {
+  getDisplayArticleBySlug,
+  getDisplayNews,
+} from "@/components/news/newsLoader";
 
 export function generateStaticParams() {
-  return newsArticles
-    .filter((article) => article.published)
-    .map((article) => ({ slug: article.slug }));
+  return getDisplayNews().map((article) => ({ slug: article.slug }));
 }
 
 export async function generateMetadata({
@@ -28,9 +16,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = newsArticles.find(
-    (item) => item.slug === slug && item.published
-  );
+  const article = getDisplayArticleBySlug(slug);
   if (!article) {
     return { title: "Story Not Found | Summerland Food Hub" };
   }
@@ -46,18 +32,13 @@ export default async function NewsArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const rawArticle = newsArticles.find(
-    (item) => item.slug === slug && item.published
-  );
+  const article = getDisplayArticleBySlug(slug);
 
-  if (!rawArticle) {
+  if (!article) {
     notFound();
   }
 
-  const article = resolveArticleImage(rawArticle);
-  const relatedArticles = newsArticles
-    .filter((item) => item.published && item.slug !== slug)
-    .map(resolveArticleImage);
+  const relatedArticles = getDisplayNews().filter((item) => item.slug !== slug);
 
   return (
     <ArticleDetailsPage article={article} relatedArticles={relatedArticles} />

@@ -5,7 +5,7 @@ import { HeroSection } from "./HeroSection";
 import { AboutSection } from "./AboutSection";
 import { OfferSection } from "./OfferSection";
 import { EcosystemAndImpact } from "./EcosystemAndImpact";
-import { GetInvolvedSection } from "./GetInvolvedAndFooter";
+import { GetInvolvedSection } from "./GetInvolvedSection";
 import { ServiceDetailModal, StoryModal } from "./HubModals";
 import { type OfferService } from "./hubData";
 

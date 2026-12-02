@@ -4,7 +4,6 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowLeft,
   ArrowRight,
   ExternalLink,
   Handshake,
@@ -19,9 +18,6 @@ import { DarkCurvedBand } from "@/components/common/DarkCurvedBand";
 import { SplitEditorialHero } from "@/components/common/SplitEditorialHero";
 import { LocalMotiveEmblem } from "@/components/home/BrandMarks";
 import { Reveal } from "@/components/home/MotionPrimitives";
-
-const HERO_IMAGE =
-  "https://summerlandfoodhub.ca/wp-content/uploads/2026/06/Okanagan-Food-Hub-Ground-Breaking-2025-37-1024x769.jpg";
 
 const PARTNERS_IMAGE =
   "https://summerlandfoodhub.ca/wp-content/uploads/2026/06/Our-Partners-1.png";
@@ -82,10 +78,6 @@ export function PartnersView() {
       <main className="flex-1">
         {/* 1. Split Editorial Hero */}
         <SplitEditorialHero
-          imageSrc={HERO_IMAGE}
-          imageAlt="Summerland Food Hub groundbreaking ceremony"
-          circularText="Our Partners & Supporters · "
-          circularIcon={<Handshake size={15} strokeWidth={1.8} />}
           eyebrow={
             <PageBreadcrumb
               items={[
