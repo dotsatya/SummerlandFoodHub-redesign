@@ -198,12 +198,12 @@ export function HeroSection({ onWatchStory }: { onWatchStory: () => void }) {
               <button
                 type="button"
                 onClick={onWatchStory}
-                className="inline-flex items-center gap-1.5 sm:gap-2.5 px-1 sm:px-2 py-1.5 sm:py-2 rounded-full text-[13px] sm:text-[14.5px] font-medium text-[#193827] hover:text-[#3A6B40] transition-colors cursor-pointer whitespace-nowrap group"
+                className="inline-flex items-center gap-2 sm:gap-2.5 rounded-full border border-[#D8D3C4] bg-white/85 hover:bg-white hover:border-[#5A8E50] pl-2 pr-4 py-1.5 sm:pl-2.5 sm:pr-5 sm:py-2 text-[13px] sm:text-[14.5px] font-medium text-[#193827] shadow-xs transition-all duration-200 cursor-pointer whitespace-nowrap group"
               >
-                <span className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#C6C1B0] bg-white/80 group-hover:border-[#5A8E50] group-hover:bg-white transition-colors shadow-xs shrink-0">
+                <span className="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-[#D8D3C4] bg-[#F8F7F2] group-hover:border-[#5A8E50] group-hover:bg-[#E9EFE1] transition-colors shrink-0">
                   <Play
-                    size={13}
-                    className="text-[#193827] translate-x-[1px] sm:w-[14px] sm:h-[14px]"
+                    size={12}
+                    className="text-[#193827] translate-x-[1px] sm:w-[13px] sm:h-[13px]"
                   />
                 </span>
                 <span>Watch Our Story</span>
