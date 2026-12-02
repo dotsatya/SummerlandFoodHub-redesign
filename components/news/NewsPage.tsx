@@ -4,12 +4,7 @@ import React, { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import {
-  ArrowRight,
-  Calendar,
-  Search,
-  X,
-} from "pulsoicon-react";
+import { ArrowRight, Calendar, Search, X } from "pulsoicon-react";
 import SpotlightCard from "@/components/common ui/SpotlightCard";
 import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { BotanicalLeafWatermark } from "@/components/home/BrandMarks";
@@ -67,10 +62,7 @@ export function NewsPage({ articles }: { articles: NewsArticle[] }) {
                 className="mb-2.5"
               >
                 <PageBreadcrumb
-                  items={[
-                    { label: "Home", href: "/" },
-                    { label: "News" },
-                  ]}
+                  items={[{ label: "Home", href: "/" }, { label: "News" }]}
                 />
               </motion.div>
 
@@ -87,7 +79,7 @@ export function NewsPage({ articles }: { articles: NewsArticle[] }) {
                 initial={prefersReduced ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.22, ease: EASE_ORGANIC }}
-                className="mt-2.5 sm:mt-3 text-[14px] sm:text-[15.5px] leading-[1.55] sm:leading-[1.65] text-[#4E5E52]"
+                className="hidden sm:block mt-2.5 sm:mt-3 text-[14px] sm:text-[15.5px] leading-[1.55] sm:leading-[1.65] text-[#4E5E52]"
               >
                 Stories from our harvest markets, cooperative milestones, and
                 local food makers across the Okanagan Valley.
@@ -163,7 +155,6 @@ export function NewsPage({ articles }: { articles: NewsArticle[] }) {
 
         {/* 2. News Content */}
         <section className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10 py-5 sm:py-8 lg:py-12">
-
           {/* Empty State if Search/Filter Matches Nothing */}
           {filteredArticles.length === 0 && (
             <div className="mt-8 rounded-[24px] border border-[#E4E0D4] bg-[#FAF9F4] p-8 text-center">
@@ -223,7 +214,10 @@ export function NewsPage({ articles }: { articles: NewsArticle[] }) {
                             {article.category}
                           </span>
                           <span className="inline-flex items-center gap-1 shrink-0">
-                            <Calendar size={10} className="text-[#5A8E50] md:w-3 md:h-3" />
+                            <Calendar
+                              size={10}
+                              className="text-[#5A8E50] md:w-3 md:h-3"
+                            />
                             {formatArticleDate(article.date)}
                           </span>
                         </div>
@@ -273,7 +267,8 @@ export function NewsPage({ articles }: { articles: NewsArticle[] }) {
                   </h2>
                   <p className="mt-1.5 sm:mt-2 text-[13px] sm:text-[15px] leading-snug sm:leading-relaxed text-[#DCE6DA]">
                     Connect with the Summerland Food Hub team for event
-                    announcements, market spotlights, and community partnerships.
+                    announcements, market spotlights, and community
+                    partnerships.
                   </p>
                 </div>
 

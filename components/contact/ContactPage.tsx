@@ -32,21 +32,24 @@ const TOPICS: Array<{
   {
     key: "wholesale",
     label: "Buy Wholesale",
-    helper: "Sourcing Okanagan produce & regional food products for your business.",
+    helper:
+      "Sourcing Okanagan produce & regional food products for your business.",
     placeholder:
       "Tell us about your restaurant, market, or kitchen and the volume/items you'd like to source...",
   },
   {
     key: "volunteer",
     label: "Volunteer",
-    helper: "Helping at the hub, community market days, or regional food events.",
+    helper:
+      "Helping at the hub, community market days, or regional food events.",
     placeholder:
       "Share your availability, interests, and how you'd love to support the Food Hub...",
   },
   {
     key: "general",
     label: "General Inquiry",
-    helper: "Questions about memberships, partnerships, or visiting Summerland Food Hub.",
+    helper:
+      "Questions about memberships, partnerships, or visiting Summerland Food Hub.",
     placeholder: "Enter your message",
   },
 ];
@@ -102,10 +105,7 @@ export function ContactPage() {
                 className="mb-2.5"
               >
                 <PageBreadcrumb
-                  items={[
-                    { label: "Home", href: "/" },
-                    { label: "Contact" },
-                  ]}
+                  items={[{ label: "Home", href: "/" }, { label: "Contact" }]}
                 />
               </motion.div>
 
@@ -125,7 +125,7 @@ export function ContactPage() {
                 initial={prefersReduced ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.22, ease: EASE_ORGANIC }}
-                className="mt-2.5 sm:mt-3 text-[14px] sm:text-[15.5px] leading-[1.55] sm:leading-[1.65] text-[#4E5E52]"
+                className="hidden sm:block mt-2.5 sm:mt-3 text-[14px] sm:text-[15.5px] leading-[1.55] sm:leading-[1.65] text-[#4E5E52]"
               >
                 Wholesale sourcing, volunteer shifts, or general questions
                 &mdash; send a note directly to our team or plan your visit
@@ -204,7 +204,10 @@ export function ContactPage() {
                           Message received, {firstName}.
                         </h3>
                         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#E9EFE1]/80">
-                          Your <strong className="text-white">{activeTopic.label}</strong>{" "}
+                          Your{" "}
+                          <strong className="text-white">
+                            {activeTopic.label}
+                          </strong>{" "}
                           note is ready for our coordinators at{" "}
                           <span className="font-medium text-[#C6E59F]">
                             foodhub@localmotive.ca
@@ -227,10 +230,16 @@ export function ContactPage() {
                         </button>
                       </div>
                     ) : (
-                      <form onSubmit={handleSubmit} className="mt-4 sm:mt-7 space-y-2.5 sm:space-y-4">
+                      <form
+                        onSubmit={handleSubmit}
+                        className="mt-4 sm:mt-7 space-y-2.5 sm:space-y-4"
+                      >
                         <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
                           <div>
-                            <label htmlFor="contact-first-name" className="sr-only">
+                            <label
+                              htmlFor="contact-first-name"
+                              className="sr-only"
+                            >
                               First name
                             </label>
                             <input
@@ -245,7 +254,10 @@ export function ContactPage() {
                           </div>
 
                           <div>
-                            <label htmlFor="contact-last-name" className="sr-only">
+                            <label
+                              htmlFor="contact-last-name"
+                              className="sr-only"
+                            >
                               Last name
                             </label>
                             <input
@@ -306,7 +318,11 @@ export function ContactPage() {
                         </div>
 
                         <div className="pt-0.5 sm:pt-1">
-                          <Magnet padding={40} magnetStrength={0.18} maxOffset={12}>
+                          <Magnet
+                            padding={40}
+                            magnetStrength={0.18}
+                            maxOffset={12}
+                          >
                             <button
                               type="submit"
                               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#9AD158] px-5 py-3 sm:px-6 sm:py-4 text-[13px] sm:text-sm font-semibold tracking-wide text-[#12291C] shadow-[0_14px_30px_-10px_rgba(154,209,88,0.55)] transition-colors hover:bg-[#A9DE69]"
@@ -377,33 +393,35 @@ export function ContactPage() {
           </Reveal>
 
           {/* Direct Contact Details Strip */}
-          <div className="mt-5 sm:mt-8 grid gap-3.5 sm:gap-6 md:grid-cols-3">
+          <div className="mt-4 sm:mt-8 grid gap-2.5 sm:gap-5 lg:gap-6 md:grid-cols-3">
             <Reveal delay={0.1}>
               <SpotlightCard
                 theme="light"
                 spotlightColor="rgba(90, 142, 80, 0.14)"
-                className="flex h-full flex-col justify-between rounded-[24px] border border-[#193827]/10 bg-white/85 p-7 shadow-sm"
+                className="flex h-full flex-row items-start gap-3 md:flex-col md:justify-between !rounded-[16px] sm:!rounded-[24px] !border !border-[#193827]/10 !bg-white/85 !p-3.5 sm:!p-6 lg:!p-7 !shadow-sm"
               >
-                <div>
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E9EFE1] text-[#193827]">
-                    <MapPin className="h-5 w-5 text-[#5A8E50]" />
-                  </span>
-                  <h2 className="mt-4 font-serif text-2xl text-[#193827]">
-                    Address
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#193827]/80">
-                    {HUB_ADDRESS}
-                  </p>
+                <span className="inline-flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-[#E9EFE1] text-[#193827]">
+                  <MapPin className="h-4 w-4 sm:h-5 sm:w-5 text-[#5A8E50]" />
+                </span>
+                <div className="min-w-0 flex-1 md:flex md:w-full md:flex-1 md:flex-col md:justify-between">
+                  <div>
+                    <h2 className="font-serif text-[17px] sm:text-xl lg:text-2xl text-[#193827] leading-tight">
+                      Address
+                    </h2>
+                    <p className="mt-1 sm:mt-2 text-[12.5px] sm:text-sm leading-snug sm:leading-relaxed text-[#193827]/80">
+                      {HUB_ADDRESS}
+                    </p>
+                  </div>
+                  <a
+                    href={MAP_OPEN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 sm:mt-4 inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#5A8E50] transition-colors hover:text-[#193827]"
+                  >
+                    View on Google Maps
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
                 </div>
-                <a
-                  href={MAP_OPEN_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#5A8E50] transition-colors hover:text-[#193827]"
-                >
-                  View on Google Maps
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
               </SpotlightCard>
             </Reveal>
 
@@ -411,27 +429,29 @@ export function ContactPage() {
               <SpotlightCard
                 theme="light"
                 spotlightColor="rgba(90, 142, 80, 0.14)"
-                className="flex h-full flex-col justify-between rounded-[24px] border border-[#193827]/10 bg-white/85 p-7 shadow-sm"
+                className="flex h-full flex-row items-start gap-3 md:flex-col md:justify-between !rounded-[16px] sm:!rounded-[24px] !border !border-[#193827]/10 !bg-white/85 !p-3.5 sm:!p-6 lg:!p-7 !shadow-sm"
               >
-                <div>
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E9EFE1] text-[#193827]">
-                    <Mail className="h-5 w-5 text-[#5A8E50]" />
-                  </span>
-                  <h2 className="mt-4 font-serif text-2xl text-[#193827]">
-                    Email Us
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#193827]/80">
-                    For wholesale orders, grower onboarding, volunteers, and
-                    general hub inquiries.
-                  </p>
+                <span className="inline-flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-[#E9EFE1] text-[#193827]">
+                  <Mail className="h-4 w-4 sm:h-5 sm:w-5 text-[#5A8E50]" />
+                </span>
+                <div className="min-w-0 flex-1 md:flex md:w-full md:flex-1 md:flex-col md:justify-between">
+                  <div>
+                    <h2 className="font-serif text-[17px] sm:text-xl lg:text-2xl text-[#193827] leading-tight">
+                      Email Us
+                    </h2>
+                    <p className="mt-1 sm:mt-2 text-[12.5px] sm:text-sm leading-snug sm:leading-relaxed text-[#193827]/80">
+                      For wholesale orders, grower onboarding, volunteers, and
+                      general hub inquiries.
+                    </p>
+                  </div>
+                  <a
+                    href="mailto:foodhub@localmotive.ca"
+                    className="mt-2 sm:mt-4 inline-flex items-center gap-1.5 text-[12.5px] sm:text-sm font-semibold text-[#193827] underline decoration-[#5A8E50]/50 underline-offset-4 transition-colors hover:text-[#5A8E50]"
+                  >
+                    foodhub@localmotive.ca
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </a>
                 </div>
-                <a
-                  href="mailto:foodhub@localmotive.ca"
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#193827] underline decoration-[#5A8E50]/50 underline-offset-4 transition-colors hover:text-[#5A8E50]"
-                >
-                  foodhub@localmotive.ca
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </a>
               </SpotlightCard>
             </Reveal>
 
@@ -439,42 +459,44 @@ export function ContactPage() {
               <SpotlightCard
                 theme="light"
                 spotlightColor="rgba(90, 142, 80, 0.14)"
-                className="flex h-full flex-col justify-between rounded-[24px] border border-[#193827]/10 bg-white/85 p-7 shadow-sm"
+                className="flex h-full flex-row items-start gap-3 md:flex-col md:justify-between !rounded-[16px] sm:!rounded-[24px] !border !border-[#193827]/10 !bg-white/85 !p-3.5 sm:!p-6 lg:!p-7 !shadow-sm"
               >
-                <div>
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E9EFE1] text-[#193827]">
-                    <Phone className="h-5 w-5 text-[#5A8E50]" />
-                  </span>
-                  <h2 className="mt-4 font-serif text-2xl text-[#193827]">
-                    Call &amp; Follow
-                  </h2>
-                  <a
-                    href="tel:+12504887615"
-                    className="mt-2 inline-block text-sm font-semibold text-[#193827] transition-colors hover:text-[#5A8E50]"
-                  >
-                    +1 250-488-7615
-                  </a>
-                </div>
+                <span className="inline-flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-[#E9EFE1] text-[#193827]">
+                  <Phone className="h-4 w-4 sm:h-5 sm:w-5 text-[#5A8E50]" />
+                </span>
+                <div className="min-w-0 flex-1 md:flex md:w-full md:flex-1 md:flex-col md:justify-between">
+                  <div>
+                    <h2 className="font-serif text-[17px] sm:text-xl lg:text-2xl text-[#193827] leading-tight">
+                      Call &amp; Follow
+                    </h2>
+                    <a
+                      href="tel:+12504887615"
+                      className="mt-1 sm:mt-2 inline-block text-[12.5px] sm:text-sm font-semibold text-[#193827] transition-colors hover:text-[#5A8E50]"
+                    >
+                      +1 250-488-7615
+                    </a>
+                  </div>
 
-                <div className="mt-5 flex flex-wrap items-center gap-2.5">
-                  <a
-                    href="https://www.instagram.com/okanaganfoodhub/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#193827]/12 bg-[#F8F7F2] px-3.5 py-2 text-xs font-medium text-[#193827] transition-colors hover:border-[#5A8E50] hover:bg-[#E9EFE1]"
-                  >
-                    <BrandInstagram className="h-3.5 w-3.5 text-[#5A8E50]" />
-                    @okanaganfoodhub
-                  </a>
-                  <a
-                    href="https://www.facebook.com/people/Okanagan-Food-Hub/61583374157939/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#193827]/12 bg-[#F8F7F2] px-3.5 py-2 text-xs font-medium text-[#193827] transition-colors hover:border-[#5A8E50] hover:bg-[#E9EFE1]"
-                  >
-                    <BrandFacebook className="h-3.5 w-3.5 text-[#5A8E50]" />
-                    Facebook
-                  </a>
+                  <div className="mt-2.5 sm:mt-4 flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <a
+                      href="https://www.instagram.com/okanaganfoodhub/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#193827]/12 bg-[#F8F7F2] px-2.5 py-1 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-medium text-[#193827] transition-colors hover:border-[#5A8E50] hover:bg-[#E9EFE1]"
+                    >
+                      <BrandInstagram className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#5A8E50]" />
+                      @okanaganfoodhub
+                    </a>
+                    <a
+                      href="https://www.facebook.com/people/Okanagan-Food-Hub/61583374157939/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#193827]/12 bg-[#F8F7F2] px-2.5 py-1 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-medium text-[#193827] transition-colors hover:border-[#5A8E50] hover:bg-[#E9EFE1]"
+                    >
+                      <BrandFacebook className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#5A8E50]" />
+                      Facebook
+                    </a>
+                  </div>
                 </div>
               </SpotlightCard>
             </Reveal>
@@ -482,25 +504,26 @@ export function ContactPage() {
 
           {/* Quick Pathway Strip */}
           <Reveal delay={0.26}>
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[#193827]/10 bg-[#E9EFE1]/65 px-7 py-5">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#193827] text-[#C6E59F]">
-                  <Heart className="h-4 w-4" />
+            <div className="mt-4 sm:mt-8 flex flex-wrap items-center justify-between gap-3 sm:gap-4 rounded-[18px] sm:rounded-[24px] border border-[#193827]/10 bg-[#E9EFE1]/65 px-4 py-4 sm:px-7 sm:py-5">
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <span className="inline-flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full bg-[#193827] text-[#C6E59F]">
+                  <Heart className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-[#193827]">
+                  <p className="text-[13px] sm:text-sm font-semibold text-[#193827]">
                     Looking to join the hub or shop farm-direct CSA boxes?
                   </p>
-                  <p className="text-xs text-[#193827]/72">
-                    Explore our co-op membership options or order fresh weekly produce.
+                  <p className="text-[11.5px] sm:text-xs text-[#193827]/72">
+                    Explore our co-op membership options or order fresh weekly
+                    produce.
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-nowrap items-center gap-2 sm:gap-3">
                 <Link
                   href="/membership"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#193827]/20 bg-white px-4 py-2 text-xs font-semibold text-[#193827] transition-colors hover:border-[#5A8E50] hover:bg-[#F8F7F2]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#193827]/20 bg-white px-3.5 py-2 sm:px-4 text-[11.5px] sm:text-xs font-semibold text-[#193827] transition-colors hover:border-[#5A8E50] hover:bg-[#F8F7F2] whitespace-nowrap"
                 >
                   Become a Member
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -509,7 +532,7 @@ export function ContactPage() {
                   href="https://localmotive.ca/csa-box"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#193827] px-4 py-2 text-xs font-semibold text-[#F8F7F2] transition-colors hover:bg-[#5A8E50]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#193827] px-3.5 py-2 sm:px-4 text-[11.5px] sm:text-xs font-semibold text-[#F8F7F2] transition-colors hover:bg-[#5A8E50] whitespace-nowrap"
                 >
                   <ShoppingCart className="h-3.5 w-3.5 text-[#C6E59F]" />
                   Buy Farm Direct

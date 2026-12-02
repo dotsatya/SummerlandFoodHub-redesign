@@ -58,9 +58,9 @@
   --color-surface-ivory: var(--surface-ivory);
   --color-surface-sage: var(--surface-sage);
   --color-border-warm: var(--border-warm);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: Georgia, "Times New Roman", Times, serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-geist-sans);
+  --font-serif: Georgia, serif;
+  --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-serif);
 
   --color-sidebar-ring: var(--sidebar-ring);

@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  Calendar,
   FlaskConical,
   Package,
   Sprout,
@@ -80,7 +79,6 @@ const ANCHOR_TENANTS = [
     alt: "Artisan sourdough loaves and pastries from Crowsnest Bakery",
     description:
       "Crowsnest Bakery is known for its handcrafted, small-batch baking rooted in quality ingredients and thoughtful technique. From naturally leavened breads to seasonal pastries, everything is made with care, offering a perfect balance of comfort and elevated flavour.",
-    opening: "Tentative Opening October, 2026",
   },
   {
     id: "narrative",
@@ -92,7 +90,6 @@ const ANCHOR_TENANTS = [
     alt: "Collection of Okanagan Valley Narrative Wines bottles",
     description:
       "The Okanagan is a region of stunning extremes and is one of the rarest wine-growing places in the world. Narrative is a collection of wines that tells the story of what is most exciting about the Okanagan Valley: geological & climatic diversity in a wine region that spans 120 km from north to South. Discover Narrative wines; a story worth sharing.",
-    opening: "Tentative Opening October, 2026",
   },
   {
     id: "crush-dynamics",
@@ -104,7 +101,6 @@ const ANCHOR_TENANTS = [
     alt: "Okanagan vineyards powering Crush Dynamics natural fermentation",
     description:
       "Crush Dynamics™ is an innovative food tech company that has developed a patented process that activates polyphenols and fibers through naturally controlled fermentation of grape pomace using authentic microorganisms selected from nature. Our food ingredient solution features active polyphenols and fibers that elevates flavors and improves texture, reduces the requirement for sugar and sweeteners, extends shelf life, while maintaining quality in various food formulations.",
-    opening: "Tentative Opening October, 2026",
   },
 ] as const;
 
@@ -361,10 +357,6 @@ export function FarmcraftView() {
                           <p className="mt-1.5 text-[14px] leading-[1.55] text-[#4E5E52] flex-1">
                             {tenant.description}
                           </p>
-                          <div className="mt-4 pt-3.5 w-full border-t border-[#E4E0D4] inline-flex items-center justify-center gap-2 font-mono text-[11px] font-medium text-[#2B5836]">
-                            <Calendar size={13} className="text-[#5A8E50]" />
-                            <span>{tenant.opening}</span>
-                          </div>
                         </div>
                       </SpotlightCard>
                     </Reveal>

@@ -206,7 +206,7 @@ export function FarmersView() {
 
                     <div className="relative flex-1 flex flex-col items-start justify-between text-left p-3.5 sm:px-5 sm:py-5 gap-3">
                       <div>
-                        <h3 className="font-serif text-[15.5px] sm:text-[19px] font-semibold text-[#193827] leading-snug">
+                        <h3 className="font-serif text-[14px] sm:text-[16.5px] font-semibold text-[#193827] leading-snug">
                           {farmer.name}
                         </h3>
                         <div className="mt-1 inline-flex items-center gap-1 text-[11.5px] sm:text-[13px] text-[#5A8E50] font-medium">

@@ -30,7 +30,7 @@ export function ThreePillarStrip({
 
   return (
     <div
-      className={`relative z-20 mx-auto max-w-[1160px] px-4 sm:px-8 lg:px-10 ${className}`}
+      className={`hidden sm:block relative z-20 mx-auto max-w-[1160px] px-4 sm:px-8 lg:px-10 ${className}`}
     >
       <motion.div
         initial={prefersReduced ? false : { opacity: 0, y: 20 }}

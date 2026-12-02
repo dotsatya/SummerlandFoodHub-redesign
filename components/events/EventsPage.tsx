@@ -4,12 +4,7 @@ import React, { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import {
-  ArrowRight,
-  Calendar,
-  Search,
-  X,
-} from "pulsoicon-react";
+import { ArrowRight, Calendar, Search, X } from "pulsoicon-react";
 import Magnet from "@/components/common ui/Magnet";
 import SpotlightCard from "@/components/common ui/SpotlightCard";
 import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
@@ -69,10 +64,7 @@ export function EventsPage({ events }: { events: HubEvent[] }) {
                 className="mb-2.5"
               >
                 <PageBreadcrumb
-                  items={[
-                    { label: "Home", href: "/" },
-                    { label: "Events" },
-                  ]}
+                  items={[{ label: "Home", href: "/" }, { label: "Events" }]}
                 />
               </motion.div>
 
@@ -91,7 +83,7 @@ export function EventsPage({ events }: { events: HubEvent[] }) {
                 initial={prefersReduced ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.22, ease: EASE_ORGANIC }}
-                className="mt-2.5 sm:mt-3 text-[14px] sm:text-[15.5px] leading-[1.55] sm:leading-[1.65] text-[#4E5E52]"
+                className="hidden sm:block mt-2.5 sm:mt-3 text-[14px] sm:text-[15.5px] leading-[1.55] sm:leading-[1.65] text-[#4E5E52]"
               >
                 Workshops, facility tours, and seasonal market gatherings
                 connecting farmers, food makers, and neighbours across the
@@ -170,7 +162,6 @@ export function EventsPage({ events }: { events: HubEvent[] }) {
 
         {/* 2. Events Content */}
         <section className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10 py-5 sm:py-8 lg:py-12">
-
           {/* Empty Calendar Notice When No Events Are Published Yet */}
           {events.length === 0 && (
             <Reveal delay={0.08} className="mt-8">
@@ -278,7 +269,10 @@ export function EventsPage({ events }: { events: HubEvent[] }) {
                             {item.category}
                           </span>
                           <span className="inline-flex items-center gap-1 shrink-0">
-                            <Calendar size={10} className="text-[#5A8E50] md:w-3 md:h-3" />
+                            <Calendar
+                              size={10}
+                              className="text-[#5A8E50] md:w-3 md:h-3"
+                            />
                             {formatEventDate(item.date)}
                           </span>
                         </div>

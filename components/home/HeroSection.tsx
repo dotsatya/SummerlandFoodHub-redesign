@@ -24,11 +24,7 @@ const PILLAR_ICONS = {
   innovate: Lightbulb,
 };
 
-export function HeroSection({
-  onWatchStory,
-}: {
-  onWatchStory: () => void;
-}) {
+export function HeroSection({ onWatchStory }: { onWatchStory: () => void }) {
   const prefersReduced = useReducedMotion();
 
   return (
@@ -153,9 +149,15 @@ export function HeroSection({
                     stroke="#75A761"
                     strokeWidth="2.8"
                     strokeLinecap="round"
-                    initial={prefersReduced ? { pathLength: 1 } : { pathLength: 0 }}
+                    initial={
+                      prefersReduced ? { pathLength: 1 } : { pathLength: 0 }
+                    }
                     animate={{ pathLength: 1 }}
-                    transition={{ duration: 0.85, delay: 0.48, ease: EASE_ORGANIC }}
+                    transition={{
+                      duration: 0.85,
+                      delay: 0.48,
+                      ease: EASE_ORGANIC,
+                    }}
                   />
                 </svg>
               </span>
@@ -199,7 +201,10 @@ export function HeroSection({
                 className="inline-flex items-center gap-1.5 sm:gap-2.5 px-1 sm:px-2 py-1.5 sm:py-2 rounded-full text-[13px] sm:text-[14.5px] font-medium text-[#193827] hover:text-[#3A6B40] transition-colors cursor-pointer whitespace-nowrap group"
               >
                 <span className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#C6C1B0] bg-white/80 group-hover:border-[#5A8E50] group-hover:bg-white transition-colors shadow-xs shrink-0">
-                  <Play size={13} className="text-[#193827] translate-x-[1px] sm:w-[14px] sm:h-[14px]" />
+                  <Play
+                    size={13}
+                    className="text-[#193827] translate-x-[1px] sm:w-[14px] sm:h-[14px]"
+                  />
                 </span>
                 <span>Watch Our Story</span>
               </button>
@@ -225,7 +230,7 @@ export function HeroSection({
       </div>
 
       {/* Overlapping 3-Pillar Floating Bar with SpotlightCard luminescence */}
-      <div className="relative z-20 mx-auto max-w-[1160px] px-4 sm:px-8 lg:px-10 mt-1 lg:-mt-12">
+      <div className="hidden sm:block relative z-20 mx-auto max-w-[1160px] px-4 sm:px-8 lg:px-10 mt-1 lg:-mt-12">
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -249,7 +254,11 @@ export function HeroSection({
                     className="flex flex-col md:flex-row items-center md:justify-center text-center md:text-left gap-1.5 sm:gap-2.5 md:gap-3.5 px-2 sm:px-4 md:px-6 py-2.5 sm:py-3.5 md:py-5 hover:bg-[#F3F0E6]/65 transition-colors cursor-default group"
                   >
                     <div className="flex items-center justify-center w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-[#EAF0E2] text-[#2B5836] shrink-0 group-hover:bg-[#DCE7CE] transition-colors">
-                      <Icon size={18} strokeWidth={1.75} className="sm:w-[22px] sm:h-[22px]" />
+                      <Icon
+                        size={18}
+                        strokeWidth={1.75}
+                        className="sm:w-[22px] sm:h-[22px]"
+                      />
                     </div>
                     <div className="min-w-0">
                       <h2 className="font-serif text-[14px] sm:text-[18px] font-semibold text-[#193827] leading-tight">

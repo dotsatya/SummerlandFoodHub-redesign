@@ -118,7 +118,7 @@ export function TeamView() {
                     </div>
 
                     <div className="p-3.5 sm:px-5 sm:py-4 text-left">
-                      <h3 className="font-serif text-[16px] sm:text-[19px] font-semibold text-[#193827] leading-snug">
+                      <h3 className="font-serif text-[14px] sm:text-[16.5px] font-semibold text-[#193827] leading-snug">
                         {member.name}
                       </h3>
                     </div>
