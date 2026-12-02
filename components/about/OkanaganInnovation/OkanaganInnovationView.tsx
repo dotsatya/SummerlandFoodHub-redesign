@@ -133,7 +133,7 @@ export function OkanaganInnovationView() {
           secondaryAction={
             <a
               href="#processing-zones"
-              className="nav-link-underline py-1.5 sm:py-2 text-[13px] sm:text-[14.5px] font-medium text-[#193827] hover:text-[#3A6B40] transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center rounded-full border border-[#D8D3C4] bg-white/85 hover:bg-white hover:border-[#5A8E50] px-4 py-2.5 sm:px-6 sm:py-3.5 text-[13px] sm:text-[14.5px] font-medium text-[#193827] shadow-xs transition-all duration-200 whitespace-nowrap"
             >
               Explore processing zones
             </a>
@@ -191,7 +191,7 @@ export function OkanaganInnovationView() {
                     </Magnet>
                     <Link
                       href="/contact"
-                      className="text-[13.5px] sm:text-[14px] font-medium text-[#193827] hover:text-[#3A6B40] transition-colors nav-link-underline py-1"
+                      className="inline-flex items-center justify-center rounded-full border border-[#D8D3C4] bg-white/85 hover:bg-white hover:border-[#5A8E50] px-5 sm:px-6 py-2.5 text-[13.5px] sm:text-[14px] font-medium text-[#193827] shadow-xs transition-colors whitespace-nowrap"
                     >
                       Schedule a facility inquiry
                     </Link>

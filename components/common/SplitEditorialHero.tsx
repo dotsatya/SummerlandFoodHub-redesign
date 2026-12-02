@@ -74,7 +74,7 @@ export function SplitEditorialHero({
               initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.3, ease: EASE_ORGANIC }}
-              className="mt-4 sm:mt-5 flex flex-nowrap sm:flex-wrap items-center gap-2.5 sm:gap-5"
+              className="mt-4 sm:mt-5 flex flex-nowrap sm:flex-wrap items-center gap-2.5 sm:gap-3.5"
             >
               {primaryAction}
               {secondaryAction}
